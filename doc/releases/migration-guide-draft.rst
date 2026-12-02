@@ -457,6 +457,10 @@ I2S
   :kconfig:option:`CONFIG_I2S_NATIVE_SIM_TX_PATH`, which also accept ALSA devices. Without the
   ALSA backend the old options still provide their default. (:github:`123474`)
 
+* Initialize :c:member:`i2s_config.tdm` when configuring a stream. Existing applications can
+  zero-initialize :c:struct:`i2s_config` before setting its fields. Drivers without TDM channel
+  masking support reject a nonzero disable mask with ``-EINVAL``. (:github:`110573`)
+
 Interrupt Controllers
 =====================
 
